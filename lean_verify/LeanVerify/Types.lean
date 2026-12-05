@@ -1,12 +1,9 @@
+-- Grounded in daogate-run (contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def daogate_runUnitCostWei : Nat := 100000
+def daogate_runMaxCap : Nat := 10000
+def daogate_runDecimals : Nat := 18
+inductive DaogateRunErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
